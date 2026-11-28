@@ -58,7 +58,7 @@ texture = ExtResource("5_refn8")
 position = Vector2(-130, 350)
 texture = ExtResource("6_yi6de")
 
-[node name="cOW" type="Sprite2D" parent="." unique_id=1936364787]
+[node name="Cow" type="Sprite2D" parent="." unique_id=1936364787]
 visible = false
 scale = Vector2(5, 5)
 texture = ExtResource("7_fg4wt")

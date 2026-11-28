@@ -5,7 +5,7 @@ const ORANGE := Color("ffa300")
 const JUNCTION_X := 700.0
 const LEVER_SCALE := Vector2(5, 5)
 
-@onready var _cow: Sprite2D = $cOW
+@onready var _cow: Sprite2D = $Cow
 @onready var _smoke: CPUParticles2D = $Smoke
 @onready var _confetti: CPUParticles2D = $Confetti
 @onready var _rail_up: Line2D = $RailUp
@@ -42,10 +42,6 @@ func _start() -> void:
 		_hint.add_theme_color_override("font_color",BLUE if _target_up else ORANGE)
 	_update_switch()
 	
-	_hint.text = "To the BLUE station!" if _target_up else "To the ORANGE station!"
-	_hint.add_theme_color_override("font_color", BLUE if _target_up else ORANGE)
-	_update_switch()
-	
 func _process(delta: float) -> void:
 	if is_over() or not _rolling:
 		return
@@ -55,7 +51,7 @@ func _process(delta: float) -> void:
 		_drive_out()
 		
 func _unhandled_input(event: InputEvent) -> void:
-	if is_over() or not is_click(event):
+	if is_over() or not _rolling or not is_click(event):
 		return
 	_switch_up = not _switch_up
 	_update_switch()
