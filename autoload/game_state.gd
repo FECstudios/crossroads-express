@@ -11,8 +11,15 @@ func reset() -> void:
 	score = 0
 	speed = 1.0
 	
+const SPEED_STEP := 0.15  # faster after every few wins
+const WINS_PER_STEP := 4
+const MAX_SPEED := 2.5
+
+
 func record(won: bool) -> void:
 	if won:
 		score += 1
+		if score % WINS_PER_STEP == 0:
+			speed = minf(speed + SPEED_STEP, MAX_SPEED)
 	else:
 		lives -= 1
