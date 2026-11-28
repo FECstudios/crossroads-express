@@ -49,11 +49,10 @@ texture = ExtResource("4_jweff")
 position = Vector2(207, 450)
 
 [node name="Hint" type="Label" parent="." unique_id=356902066]
-offset_left = 269.0
 offset_top = 40.0
-offset_right = 972.0
+offset_right = 1280.0
 offset_bottom = 107.0
-theme_override_font_sizes/font_size = 48
+theme_override_font_sizes/font_size = 32
 text = "Click above or below the train!"
 horizontal_alignment = 1
 vertical_alignment = 1

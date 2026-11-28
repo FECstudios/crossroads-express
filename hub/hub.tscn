@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://oths81ltbvrw" path="res://assets/shared/vista/downs_3_near.png" id="5_nm8ur"]
 [ext_resource type="Texture2D" uid="uid://g0eaq188a6ta" path="res://assets/shared/trains/train_v18.png" id="6_1x5tx"]
 [ext_resource type="Texture2D" uid="uid://cvxyj21ex73ti" path="res://assets/shared/trains/railtrack_v1.png" id="6_wm4ra"]
+[ext_resource type="Texture2D" uid="uid://cppjj5tuxyf1g" path="res://assets/shared/ui/heart.png" id="12_h3v4x"]
+[ext_resource type="FontFile" uid="uid://bse1m37oxsfle" path="res://assets/shared/fonts/PublicPixel.ttf" id="13_h8dj6"]
 
 [node name="Hub" type="Node2D" unique_id=1639094761]
 texture_repeat = 2
@@ -54,4 +56,85 @@ texture = ExtResource("5_nm8ur")
 centered = false
 
 [node name="Train" type="Sprite2D" parent="." unique_id=1947733939]
+position = Vector2(37, -44)
 texture = ExtResource("6_1x5tx")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1491267839]
+layer = 6
+
+[node name="Hearts" type="Node2D" parent="UI" unique_id=1584620781]
+position = Vector2(50, 50)
+
+[node name="Heart1" type="Sprite2D" parent="UI/Hearts" unique_id=2120873690]
+scale = Vector2(6, 6)
+texture = ExtResource("12_h3v4x")
+
+[node name="Heart2" type="Sprite2D" parent="UI/Hearts" unique_id=1913746572]
+position = Vector2(60, 0)
+scale = Vector2(6, 6)
+texture = ExtResource("12_h3v4x")
+
+[node name="Heart3" type="Sprite2D" parent="UI/Hearts" unique_id=651066576]
+position = Vector2(120, 0)
+scale = Vector2(6, 6)
+texture = ExtResource("12_h3v4x")
+
+[node name="Score" type="Label" parent="UI" unique_id=1901785689]
+custom_minimum_size = Vector2(450, 60)
+offset_left = 800.0
+offset_top = 20.0
+offset_right = 864.0
+offset_bottom = 43.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("13_h8dj6")
+theme_override_font_sizes/font_size = 32
+text = "SCORE 0"
+horizontal_alignment = 2
+
+[node name="Title" type="Node2D" parent="UI" unique_id=748691510]
+
+[node name="Dim" type="ColorRect" parent="UI/Title" unique_id=736196644]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.54901963)
+
+[node name="Logo" type="Label" parent="UI/Title" unique_id=20074265]
+offset_top = 120.0
+offset_right = 1280.0
+offset_bottom = 170.0
+theme_override_fonts/font = ExtResource("13_h8dj6")
+theme_override_font_sizes/font_size = 60
+text = "CROSSROADS
+EXPRESS"
+horizontal_alignment = 1
+
+[node name="Route" type="Label" parent="UI/Title" unique_id=1547651045]
+offset_top = 265.0
+offset_right = 1280.0
+offset_bottom = 288.0
+theme_override_fonts/font = ExtResource("13_h8dj6")
+theme_override_font_sizes/font_size = 24
+text = "Berlin - Paris - Brussels - Milan"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Start" type="Label" parent="UI/Title" unique_id=79039289]
+offset_top = 480.0
+offset_right = 1280.0
+offset_bottom = 503.0
+theme_override_fonts/font = ExtResource("13_h8dj6")
+theme_override_font_sizes/font_size = 32
+text = "Click to start"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LastScore" type="Label" parent="UI/Title" unique_id=1816627677]
+offset_top = 650.0
+offset_right = 1280.0
+offset_bottom = 700.0
+theme_override_colors/font_color = Color(0.50271857, 0.50271857, 0.5027185, 1)
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -10,6 +10,14 @@ const TRACK_Y := 380.0
 const TRACK_X0 := 180.0
 const TRACK_X1 := 1100.0
 
+const HEART_FULL := preload("res://assets/shared/ui/heart.png")
+const HEART_EMPTY := preload("res://assets/shared/ui/heart_empty.png")
+@onready var _hearts: Node2D = $UI/Hearts
+@onready var _score: Label = $UI/Score
+@onready var _title: Node2D = $UI/Title
+@onready var _start_label: Label = $UI/Title/Start
+@onready var _last_score: Label = $UI/Title/LastScore
+
 var _games: Array[PackedScene] = []
 var _last_game: PackedScene
 var _current: Microgame	
@@ -38,8 +46,7 @@ func _ready() -> void:
 		_big_label.visible = true
 		return
 		
-	GameState.reset()
-	_next_round()
+	_show_title()
 	
 func _process(_delta: float) -> void:
 	queue_redraw()
@@ -48,6 +55,12 @@ func _process(_delta: float) -> void:
 		_time_bar.value = _current.time_left_ratio()
 	var bob := sin(Time.get_ticks_msec() / 90.0) * 2.0
 	_train.position = Vector2(_train_x, TRACK_Y - TRAIN_LIFT + bob)
+	var busy := _current != null or _title.visible
+	_hearts.visible = not busy
+	_score.visible = not busy
+	if _title.visible:
+		_start_label.visible = int(Time.get_ticks_msec() / 500.0) % 2 == 0
+	
 	
 		
 # k2 microgame loader
@@ -95,6 +108,9 @@ func _next_round() -> void:
 
 	var old_speed := GameState.speed
 	GameState.record(won)
+	_update_hud()
+	if not won and GameState.lives < _hearts.get_child_count():
+		_pop(_hearts.get_child(GameState.lives))
 	Sfx.play("win" if won else "lose")
 	if not won:
 		_shake()
@@ -148,7 +164,7 @@ func _build_ui() -> void:
 	_big_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_big_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_big_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_big_label.add_theme_font_size_override("font_size", 96)
+	_big_label.add_theme_font_size_override("font_size", 64)
 	_big_label.add_theme_color_override("font_outline_color", Color.BLACK)
 	_big_label.add_theme_constant_override("outline_size", 16)
 	_big_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -185,7 +201,7 @@ func _draw() -> void:
 			draw_texture(icon, Vector2(x, TRACK_Y + 70) - icon.get_size() / 2,tint)
 		else:
 			draw_circle(Vector2(x, TRACK_Y), 18, col)
-		draw_string(font, Vector2(x - 120, TRACK_Y + 150), STATIONS[i], HORIZONTAL_ALIGNMENT_CENTER, 240, 32, col)
+		draw_string(font, Vector2(x - 120, TRACK_Y + 150), STATIONS[i], HORIZONTAL_ALIGNMENT_CENTER, 240, 24, col)
 			
 
 func _shake(strength := 18.0, time := 0.3) -> void:
@@ -195,4 +211,32 @@ func _shake(strength := 18.0, time := 0.3) -> void:
 		tw.tween_property(self, "position", offset, time / 6)
 	tw.tween_property(self, "position", Vector2.ZERO, 0.05)
 	
+func _pop(node: Node2D) -> void:
+	var normal := node.scale
+	node.scale = normal * 1.8
+	create_tween().tween_property(node, "scale", normal, 0.3) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		
+func _update_hud() -> void:
+	_score.text = "SCORE %d" % GameState.score
+	for i in _hearts.get_child_count():
+		var heart: Sprite2D = _hearts.get_child(i)
+		heart.texture = HEART_FULL if i < GameState.lives else HEART_EMPTY
+
+func _show_title() -> void:
+	_title.visible = true
+	_last_score.text = "LAST SCORE %d" % GameState.score if GameState.score > 0 else ""
 	
+func _unhandled_input(event: InputEvent) -> void:
+	if not _title.visible:
+		return
+	var mb := event as InputEventMouseButton
+	if mb and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
+		_start_game()
+	
+func _start_game() -> void:
+	_title.visible = false
+	GameState.reset()
+	_update_hud()
+	Sfx.play("click")
+	_next_round()

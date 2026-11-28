@@ -49,6 +49,6 @@ position = Vector2(261, 383)
 offset_top = 110.0
 offset_right = 1280.0
 offset_bottom = 170.0
-theme_override_font_sizes/font_size = 40
+theme_override_font_sizes/font_size = 32
 text = "Click when it's on green!"
 horizontal_alignment = 1
