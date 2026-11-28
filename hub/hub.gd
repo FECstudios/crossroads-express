@@ -17,6 +17,12 @@ var _train_x := TRACK_X0 - 140.0
 
 var _time_bar := ProgressBar.new()
 var _big_label := Label.new()
+const TRAIN_LIFT := 34.0
+
+@export var station_icons: Array[Texture2D] = []
+@export var rail_texture: Texture2D
+
+@onready var _train: Sprite2D = $Train
 
 func _ready() -> void:
 	_build_ui()
@@ -39,7 +45,9 @@ func _process(_delta: float) -> void:
 	_time_bar.visible = _current != null
 	if _current:
 		_time_bar.value = _current.time_left_ratio()
-		
+	var bob := sin(Time.get_ticks_msec() / 90.0) * 2.0
+	_train.position = Vector2(_train_x, TRACK_Y - TRAIN_LIFT + bob)
+	
 		
 # k2 microgame loader
 func _find_games() -> Array[PackedScene]:
@@ -72,12 +80,15 @@ func _next_round() -> void:
 	_current = game
 	add_child(game)
 	var won: bool = await game.finished
+	await get_tree().create_timer(0.35).timeout
 	_current = null
 	game.queue_free()
-	
+
 	var old_speed := GameState.speed
 	GameState.record(won)
 	Sfx.play("win" if won else "lose")
+	if not won:
+		_shake()
 	await _flash("SUPER!" if won else "Womp Womp", 0.6)
 	
 	if GameState.lives <= 0:
@@ -143,19 +154,32 @@ func _flash(text: String, seconds: float) -> void:
 	_big_label.visible = false
 	
 # map drawing
-
 func _draw() -> void:
 	var font := ThemeDB.fallback_font
-	draw_rect(Rect2(0, 0, 1280, 720), Color("1d2b53"))
-	draw_line(Vector2(0, TRACK_Y), Vector2(1280, TRACK_Y), Color("c2c3c7"), 8)
-	
+	if rail_texture:
+		var h := float(rail_texture.get_height())
+		draw_texture_rect(rail_texture, Rect2(0, TRACK_Y - h / 2, 1280, h), true)
+	else:
+		draw_line(Vector2(0, TRACK_Y), Vector2(1280, TRACK_Y), Color("c2c3c7"), 8)
+		
 	for i in STATIONS.size():
 		var x := _station_x(i)
-		var col: Color = Color("ffec27") if i == _station else Color.WHITE
-		draw_circle(Vector2(x, TRACK_Y),18, col)
-		draw_string(font, Vector2(x - 120, TRACK_Y + 70), STATIONS[i],
-			HORIZONTAL_ALIGNMENT_CENTER, 240, 32, col)
-	draw_rect(Rect2(_train_x - 60, TRACK_Y - 72, 120, 52), Color("ff004d"))
-	draw_rect(Rect2(_train_x + 18, TRACK_Y - 62, 30, 20), Color("29adff"))
-	draw_circle(Vector2(_train_x - 34, TRACK_Y - 16), 11, Color.BLACK)
-	draw_circle(Vector2(_train_x + 34, TRACK_Y - 16), 11, Color.BLACK)
+		var here := i == _station
+		var col: Color = Color("ffec27") if here else Color.WHITE
+		if i < station_icons.size() and station_icons[i]:
+			var icon: Texture2D = station_icons[i]
+			var tint := Color.WHITE if here else Color(1,1,1,0.55)
+			draw_texture(icon, Vector2(x, TRACK_Y + 70) - icon.get_size() / 2,tint)
+		else:
+			draw_circle(Vector2(x, TRACK_Y), 18, col)
+		draw_string(font, Vector2(x - 120, TRACK_Y + 150), STATIONS[i], HORIZONTAL_ALIGNMENT_CENTER, 240, 32, col)
+			
+
+func _shake(strength := 18.0, time := 0.3) -> void:
+	var tw := create_tween()
+	for _i in 6:
+		var offset := Vector2(randf_range(-1, 1), randf_range(-1, 1)) * strength
+		tw.tween_property(self, "position", offset, time / 6)
+	tw.tween_property(self, "position", Vector2.ZERO, 0.05)
+	
+	

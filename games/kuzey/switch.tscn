@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bsic3kc85yqg"]
+
+[ext_resource type="Script" uid="uid://dvh8p6wbennl6" path="res://games/kuzey/switch.gd" id="1_mp2e0"]
+[ext_resource type="Texture2D" uid="uid://3a7khqlg3eyo" path="res://assets/kuzey/switch/bg.png" id="2_gyoxw"]
+[ext_resource type="Texture2D" uid="uid://cvxyj21ex73ti" path="res://assets/shared/trains/railtrack_v1.png" id="3_ot1qc"]
+[ext_resource type="Texture2D" uid="uid://boo405r76vgrx" path="res://assets/kuzey/switch/station.png" id="4_fg4wt"]
+[ext_resource type="Texture2D" uid="uid://c5ee10uxvnrby" path="res://assets/kuzey/switch/lever.png" id="5_refn8"]
+[ext_resource type="Texture2D" uid="uid://g0eaq188a6ta" path="res://assets/shared/trains/train_v18.png" id="6_yi6de"]
+
+[node name="SwitchGame" type="Node2D" unique_id=1632502712]
+script = ExtResource("1_mp2e0")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1801945228]
+scale = Vector2(10, 10)
+texture = ExtResource("2_gyoxw")
+centered = false
+
+[node name="RailMain" type="Line2D" parent="." unique_id=1750725719]
+texture_repeat = 2
+points = PackedVector2Array(0, 380, 700, 380)
+width = 16.0
+texture = ExtResource("3_ot1qc")
+texture_mode = 1
+
+[node name="RailUp" type="Line2D" parent="." unique_id=1330057936]
+texture_repeat = 2
+points = PackedVector2Array(700, 380, 1180, 170)
+width = 16.0
+texture = ExtResource("3_ot1qc")
+texture_mode = 1
+
+[node name="RailDown" type="Line2D" parent="." unique_id=961406658]
+texture_repeat = 2
+points = PackedVector2Array(700, 380, 1180, 590)
+width = 16.0
+texture = ExtResource("3_ot1qc")
+texture_mode = 1
+
+[node name="StationUp" type="Sprite2D" parent="." unique_id=1202405477]
+position = Vector2(1180, 170)
+scale = Vector2(4, 4)
+texture = ExtResource("4_fg4wt")
+
+[node name="StationDown" type="Sprite2D" parent="." unique_id=149692256]
+position = Vector2(1180, 590)
+scale = Vector2(4, 4)
+texture = ExtResource("4_fg4wt")
+
+[node name="Lever" type="Sprite2D" parent="." unique_id=26557011]
+position = Vector2(700, 470)
+scale = Vector2(5, 5)
+texture = ExtResource("5_refn8")
+
+[node name="Train" type="Sprite2D" parent="." unique_id=1644186093]
+position = Vector2(-130, 350)
+texture = ExtResource("6_yi6de")
+
+[node name="Hint" type="Label" parent="." unique_id=1208632376]
+offset_top = 50.0
+offset_right = 1280.0
+offset_bottom = 120.0
+theme_override_font_sizes/font_size = 48
+vertical_alignment = 1

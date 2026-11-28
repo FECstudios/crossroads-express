@@ -1,6 +1,57 @@
 [gd_scene format=3 uid="uid://iougkd413jfn"]
 
 [ext_resource type="Script" uid="uid://c02f168p1lmnl" path="res://hub/hub.gd" id="1_n4d7h"]
+[ext_resource type="Texture2D" uid="uid://bljo5gewllehq" path="res://assets/shared/stations/berlin.png" id="2_1v0ca"]
+[ext_resource type="Texture2D" uid="uid://5aevc2g71coo" path="res://assets/shared/vista/downs_0_sky.png" id="2_6ebxt"]
+[ext_resource type="Texture2D" uid="uid://dkyalckm8iadj" path="res://assets/shared/stations/paris.png" id="3_awsf7"]
+[ext_resource type="Texture2D" uid="uid://wjayy25soka5" path="res://assets/shared/vista/downs_1_far.png" id="3_clbpi"]
+[ext_resource type="Texture2D" uid="uid://c0iiwenj2574v" path="res://assets/shared/vista/downs_2_mid.png" id="4_g3elb"]
+[ext_resource type="Texture2D" uid="uid://bcpaq67y7113o" path="res://assets/shared/stations/brussels.png" id="4_h3v4x"]
+[ext_resource type="Texture2D" uid="uid://dd18a5grdpp52" path="res://assets/shared/stations/milan.png" id="5_h8dj6"]
+[ext_resource type="Texture2D" uid="uid://oths81ltbvrw" path="res://assets/shared/vista/downs_3_near.png" id="5_nm8ur"]
+[ext_resource type="Texture2D" uid="uid://g0eaq188a6ta" path="res://assets/shared/trains/train_v18.png" id="6_1x5tx"]
+[ext_resource type="Texture2D" uid="uid://cvxyj21ex73ti" path="res://assets/shared/trains/railtrack_v1.png" id="6_wm4ra"]
 
 [node name="Hub" type="Node2D" unique_id=1639094761]
+texture_repeat = 2
 script = ExtResource("1_n4d7h")
+station_icons = Array[Texture2D]([ExtResource("2_1v0ca"), ExtResource("3_awsf7"), ExtResource("4_h3v4x"), ExtResource("5_h8dj6")])
+rail_texture = ExtResource("6_wm4ra")
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=467549136]
+layer = -1
+
+[node name="Sky" type="Sprite2D" parent="Background" unique_id=309949764]
+scale = Vector2(3.334, 3.334)
+texture = ExtResource("2_6ebxt")
+centered = false
+
+[node name="Far" type="Parallax2D" parent="Background" unique_id=1800668025]
+repeat_size = Vector2(1280, 0)
+autoscroll = Vector2(-8, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Far" unique_id=1227758894]
+scale = Vector2(3.334, 3.334)
+texture = ExtResource("3_clbpi")
+centered = false
+
+[node name="Mid" type="Parallax2D" parent="Background" unique_id=1707014750]
+repeat_size = Vector2(1280, 0)
+autoscroll = Vector2(-16, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Mid" unique_id=1806553803]
+scale = Vector2(3.334, 3.334)
+texture = ExtResource("4_g3elb")
+centered = false
+
+[node name="Near" type="Parallax2D" parent="Background" unique_id=20753821]
+repeat_size = Vector2(1280, 0)
+autoscroll = Vector2(-40, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Near" unique_id=1901169142]
+scale = Vector2(3.334, 3.334)
+texture = ExtResource("5_nm8ur")
+centered = false
+
+[node name="Train" type="Sprite2D" parent="." unique_id=1947733939]
+texture = ExtResource("6_1x5tx")

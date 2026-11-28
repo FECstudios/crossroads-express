@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://c4i6t5brqi1rf"]
+
+[ext_resource type="Script" uid="uid://cnybpeb8ad6hn" path="res://games/kuzey/punch.gd" id="1_qvy0b"]
+[ext_resource type="Texture2D" uid="uid://bb7rqldiqtmxt" path="res://assets/kuzey/punch/bg.png" id="2_03dgp"]
+[ext_resource type="Texture2D" uid="uid://w42624qpdagn" path="res://assets/kuzey/punch/ticket.png" id="3_1kjbg"]
+[ext_resource type="Texture2D" uid="uid://b5mnwasmqkesj" path="res://assets/kuzey/punch/zone.png" id="4_eltrf"]
+[ext_resource type="Texture2D" uid="uid://c3xkldaekpwct" path="res://assets/kuzey/punch/hole.png" id="5_5whkv"]
+[ext_resource type="Texture2D" uid="uid://dwgpjmuaw6lig" path="res://assets/kuzey/punch/puncher.png" id="6_a44j6"]
+
+[node name="PunchGame" type="Node2D" unique_id=500233107]
+script = ExtResource("1_qvy0b")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1061009411]
+scale = Vector2(10, 10)
+texture = ExtResource("2_03dgp")
+centered = false
+
+[node name="Ticket" type="Sprite2D" parent="." unique_id=682667254]
+position = Vector2(640, 640)
+scale = Vector2(6, 6)
+texture = ExtResource("3_1kjbg")
+
+[node name="Zone" type="Sprite2D" parent="Ticket" unique_id=932922524]
+modulate = Color(1, 1, 1, 0.627451)
+texture = ExtResource("4_eltrf")
+
+[node name="Hole" type="Sprite2D" parent="." unique_id=532212726]
+visible = false
+scale = Vector2(6, 6)
+texture = ExtResource("5_5whkv")
+
+[node name="Puncher" type="Sprite2D" parent="." unique_id=1649525042]
+position = Vector2(640, 260)
+scale = Vector2(6, 6)
+texture = ExtResource("6_a44j6")
+
+[node name="Hint" type="Label" parent="." unique_id=1599111518]
+offset_top = 110.0
+offset_right = 1280.0
+offset_bottom = 170.0
+theme_override_font_sizes/font_size = 40
+text = "Click when it's on green!"
+horizontal_alignment = 1
