@@ -6,6 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://boo405r76vgrx" path="res://assets/kuzey/switch/station.png" id="4_fg4wt"]
 [ext_resource type="Texture2D" uid="uid://c5ee10uxvnrby" path="res://assets/kuzey/switch/lever.png" id="5_refn8"]
 [ext_resource type="Texture2D" uid="uid://g0eaq188a6ta" path="res://assets/shared/trains/train_v18.png" id="6_yi6de"]
+[ext_resource type="Texture2D" uid="uid://bh346537gavow" path="res://assets/kuzey/switch/cow.png" id="7_fg4wt"]
+[ext_resource type="PackedScene" uid="uid://bg6o78fy2evtw" path="res://assets/shared/fx/smoke.tscn" id="8_refn8"]
+[ext_resource type="PackedScene" uid="uid://c3s3y71xu6op2" path="res://assets/shared/fx/confetti.tscn" id="9_yi6de"]
 
 [node name="SwitchGame" type="Node2D" unique_id=1632502712]
 script = ExtResource("1_mp2e0")
@@ -54,6 +57,17 @@ texture = ExtResource("5_refn8")
 [node name="Train" type="Sprite2D" parent="." unique_id=1644186093]
 position = Vector2(-130, 350)
 texture = ExtResource("6_yi6de")
+
+[node name="cOW" type="Sprite2D" parent="." unique_id=1936364787]
+visible = false
+scale = Vector2(5, 5)
+texture = ExtResource("7_fg4wt")
+
+[node name="Smoke" parent="." unique_id=1943487179 instance=ExtResource("8_refn8")]
+position = Vector2(563, 400)
+
+[node name="Confetti" parent="." unique_id=18880861 instance=ExtResource("9_yi6de")]
+position = Vector2(565, 461)
 
 [node name="Hint" type="Label" parent="." unique_id=1208632376]
 offset_top = 50.0

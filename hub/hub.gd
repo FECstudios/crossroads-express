@@ -4,6 +4,7 @@ const STATIONS := ["Berlin", "Paris", "Brussels", "Milan"]
 const GAME_FOLDERS := ["res://games/kuzey", "res://games/ozgur"]
 const HUD_PATH := "res://ui/hud.tscn"
 const GAME_OVER_PATH := "res://ui/game_over.tscn"
+const BOSS_PATH := "res://games/kuzey/boss/cows.tscn"
 
 const TRACK_Y := 380.0
 const TRACK_X0 := 180.0
@@ -73,14 +74,22 @@ func _pick_game() -> PackedScene:
 func _next_round() -> void:
 	await _move_train_to(_station)
 	
-	var game: Microgame = _pick_game().instantiate()
+	# the last station (Milan) is always the boss
+	var is_boss := _station == STATIONS.size() - 1 and ResourceLoader.exists(BOSS_PATH)
+	var scene: PackedScene = load(BOSS_PATH) if is_boss else _pick_game()
+	var game: Microgame = scene.instantiate()
 	game.speed = GameState.speed
+	if is_boss:
+		Sfx.play("speed")
+		_shake(10.0, 0.5)
+		await _flash("BOSS!", 1.0, Color("ff004d"))
 	await _flash(game.prompt, 0.8 / GameState.speed)
+
 	
 	_current = game
 	add_child(game)
 	var won: bool = await game.finished
-	await get_tree().create_timer(0.35).timeout
+	await get_tree().create_timer(0.6).timeout
 	_current = null
 	game.queue_free()
 
@@ -89,7 +98,10 @@ func _next_round() -> void:
 	Sfx.play("win" if won else "lose")
 	if not won:
 		_shake()
-	await _flash("SUPER!" if won else "Womp Womp", 0.6)
+	if won:
+		await _flash("BOSS DEFEATED!" if is_boss else "SUPER!", 0.8, Color("00e436"))
+	else:
+		await _flash("Womp Womp", 0.6, Color("ff004d"))
 	
 	if GameState.lives <= 0:
 		await _flash("Game Finished", 1.2)
@@ -144,8 +156,9 @@ func _build_ui() -> void:
 	layer.add_child(_big_label)
 	
 	
-func _flash(text: String, seconds: float) -> void:
+func _flash(text: String, seconds: float, color := Color.WHITE) -> void:
 	_big_label.text = text
+	_big_label.modulate = color
 	_big_label.visible = true
 	_big_label.pivot_offset = _big_label.size / 2
 	_big_label.scale = Vector2(1.3, 1.3)

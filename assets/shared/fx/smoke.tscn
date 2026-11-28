@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bg6o78fy2evtw"]
+
+[ext_resource type="Texture2D" uid="uid://cgoenpya3t60i" path="res://assets/shared/fx/puff.png" id="1_i838w"]
+
+[node name="Smoke" type="CPUParticles2D" unique_id=1943487179]
+emitting = false
+amount = 16
+texture = ExtResource("1_i838w")
+lifetime = 0.8
+one_shot = true
+preprocess = 1.0
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, -300)
+initial_velocity_min = 60.0
+initial_velocity_max = 220.0
+scale_amount_min = 4.0
+scale_amount_max = 9.0
+color = Color(0.64466345, 0.64466345, 0.64466345, 1)

@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://b5mnwasmqkesj" path="res://assets/kuzey/punch/zone.png" id="4_eltrf"]
 [ext_resource type="Texture2D" uid="uid://c3xkldaekpwct" path="res://assets/kuzey/punch/hole.png" id="5_5whkv"]
 [ext_resource type="Texture2D" uid="uid://dwgpjmuaw6lig" path="res://assets/kuzey/punch/puncher.png" id="6_a44j6"]
+[ext_resource type="Texture2D" uid="uid://qtyiey368dm1" path="res://assets/kuzey/punch/face.png" id="7_eltrf"]
+[ext_resource type="PackedScene" uid="uid://c3s3y71xu6op2" path="res://assets/shared/fx/confetti.tscn" id="8_5whkv"]
 
 [node name="PunchGame" type="Node2D" unique_id=500233107]
 script = ExtResource("1_qvy0b")
@@ -33,6 +35,15 @@ texture = ExtResource("5_5whkv")
 position = Vector2(640, 260)
 scale = Vector2(6, 6)
 texture = ExtResource("6_a44j6")
+
+[node name="Face" type="Sprite2D" parent="." unique_id=962555553]
+position = Vector2(1060, 340)
+scale = Vector2(8, 8)
+texture = ExtResource("7_eltrf")
+hframes = 3
+
+[node name="Confetti" parent="." unique_id=18880861 instance=ExtResource("8_5whkv")]
+position = Vector2(261, 383)
 
 [node name="Hint" type="Label" parent="." unique_id=1599111518]
 offset_top = 110.0

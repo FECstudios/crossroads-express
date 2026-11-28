@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://1rxv6cupf88g"]
+
+[ext_resource type="Texture2D" uid="uid://b3vy0ygrb8x6k" path="res://assets/kuzey/catch/bg.png" id="1_el08l"]
+[ext_resource type="Script" uid="uid://bjnr87ftb5ddh" path="res://games/kuzey/catch.gd" id="1_lau4v"]
+[ext_resource type="Texture2D" uid="uid://dxs0s4lck5v0y" path="res://assets/shared/trains/carriage_v18_car1.png" id="2_lau4v"]
+[ext_resource type="Texture2D" uid="uid://bghl1nxj6myim" path="res://assets/kuzey/catch/door.png" id="3_psp6a"]
+[ext_resource type="Texture2D" uid="uid://chyxkqy4h00s" path="res://assets/kuzey/catch/bag.png" id="4_qdea6"]
+[ext_resource type="Texture2D" uid="uid://bsixwo2puti1u" path="res://assets/kuzey/catch/runner.png" id="5_axclq"]
+[ext_resource type="Texture2D" uid="uid://cgoenpya3t60i" path="res://assets/shared/fx/puff.png" id="6_eg2fq"]
+
+[node name="CatchGame" type="Node2D" unique_id=932957292]
+script = ExtResource("1_lau4v")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=148614159]
+scale = Vector2(10, 10)
+texture = ExtResource("1_el08l")
+centered = false
+
+[node name="Carriage" type="Sprite2D" parent="." unique_id=674275874]
+position = Vector2(1178, 546)
+scale = Vector2(2, 2)
+texture = ExtResource("2_lau4v")
+
+[node name="Door" type="Sprite2D" parent="." unique_id=884919566]
+position = Vector2(1085, 543)
+scale = Vector2(3.875001, 3.75)
+texture = ExtResource("3_psp6a")
+
+[node name="Bags" type="Sprite2D" parent="." unique_id=493539054]
+
+[node name="Bag1" type="Sprite2D" parent="Bags" unique_id=550142466]
+position = Vector2(500, 580)
+scale = Vector2(6, 6)
+texture = ExtResource("4_qdea6")
+
+[node name="Bag2" type="Sprite2D" parent="Bags" unique_id=1768157352]
+position = Vector2(860, 580)
+scale = Vector2(6, 6)
+texture = ExtResource("4_qdea6")
+
+[node name="Runner" type="Sprite2D" parent="." unique_id=2046511792]
+position = Vector2(120, 562)
+scale = Vector2(6, 6)
+texture = ExtResource("5_axclq")
+hframes = 2
+
+[node name="Dust" type="CPUParticles2D" parent="." unique_id=1671133839]
+emitting = false
+texture = ExtResource("6_eg2fq")
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 140.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(0.48439813, 0.4843982, 0.48439813, 1)
+
+[node name="Hint" type="Label" parent="." unique_id=1039335256]
+offset_top = 60.0
+offset_right = 1280.0
+offset_bottom = 130.0
+theme_override_font_sizes/font_size = 48
+text = "Click to jump!"
+horizontal_alignment = 1
+vertical_alignment = 1
