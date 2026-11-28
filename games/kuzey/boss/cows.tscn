@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cu7626y7psx67"]
 
 [ext_resource type="Texture2D" uid="uid://3a7khqlg3eyo" path="res://assets/kuzey/switch/bg.png" id="1_f02q3"]
-[ext_resource type="Script" uid="uid://vdrydhjlqylr" path="res://games/kuzey/cows.gd" id="1_roi11"]
+[ext_resource type="Script" uid="uid://vdrydhjlqylr" path="res://games/kuzey/boss/cows.gd" id="1_roi11"]
 [ext_resource type="Texture2D" uid="uid://cvxyj21ex73ti" path="res://assets/shared/trains/railtrack_v1.png" id="2_roi11"]
 [ext_resource type="Texture2D" uid="uid://g0eaq188a6ta" path="res://assets/shared/trains/train_v18.png" id="3_77rmq"]
 [ext_resource type="Texture2D" uid="uid://bh346537gavow" path="res://assets/kuzey/switch/cow.png" id="4_jweff"]

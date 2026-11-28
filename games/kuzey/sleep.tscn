@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bixn41tq0avit"]
 
-[ext_resource type="Script" uid="uid://d57hb6nilvce" path="res://sleep.gd" id="1_d8nwm"]
+[ext_resource type="Script" uid="uid://d57hb6nilvce" path="res://games/kuzey/sleep.gd" id="1_d8nwm"]
 [ext_resource type="Texture2D" uid="uid://bb7rqldiqtmxt" path="res://assets/kuzey/punch/bg.png" id="2_7vlaj"]
 [ext_resource type="Texture2D" uid="uid://da1331cq38x4p" path="res://assets/kuzey/sleep/head.png" id="3_5tk2t"]
 [ext_resource type="Texture2D" uid="uid://dgj3tqf8ydu18" path="res://assets/kuzey/sleep/lid.png" id="4_ky6pu"]
