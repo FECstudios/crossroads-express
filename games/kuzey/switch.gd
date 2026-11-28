@@ -17,7 +17,7 @@ var _switch_up := true
 var _target_up := true
 
 func _init() -> void:
-	prompt = "SWITCH TACKS"
+	prompt = "SWITCH TRACKS!"
 	duration = 5
 	
 func _start() -> void:

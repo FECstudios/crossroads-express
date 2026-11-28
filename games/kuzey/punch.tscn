@@ -16,7 +16,7 @@ texture = ExtResource("2_03dgp")
 centered = false
 
 [node name="Ticket" type="Sprite2D" parent="." unique_id=682667254]
-position = Vector2(640, 640)
+position = Vector2(640, 400)
 scale = Vector2(6, 6)
 texture = ExtResource("3_1kjbg")
 
