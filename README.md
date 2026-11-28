@@ -34,7 +34,7 @@ its own, prints the result and restarts.
 
 **Adding a microgame**
 
-Every microgame is a scene in `games/kuzey/` or `games/ozgur/` whose script
+Every microgame is a scene in `games/kuzey/` whose script
 `extends Microgame` (see `core/microgame.gd`). Set `prompt` and `duration` in
 `_init()`, start your game in `_start()`, and call `end(true)` or `end(false)`.
 The hub finds new scenes by itself, nothing else to register.

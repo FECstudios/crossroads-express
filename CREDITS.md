@@ -1,6 +1,6 @@
 # Credits
 
-Third-party assets used in Crossroads Express. Everything else (code, and art not listed here) is by Kuzey and Özgür.
+Third-party assets used in Crossroads Express. Everything else (code, and art not listed here) is by Kuzey.
 
 | Files | Asset | Author | License |
 |---|---|---|---|
