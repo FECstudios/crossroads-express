@@ -8,13 +8,37 @@
 # Optional overrides (set before running):
 #   $env:GODOT_VERSION = "4.5.1-stable"   # match the version the team uses (Help > About)
 #   $env:CX_DIR        = "D:\dev"         # where to put everything (default: Documents)
-#   $env:HACKATIME_KEY = "your-key"       # overrides the key below
+#   $env:HACKATIME_KEY = "your-key"       # skips the password prompt and uses this key
 
 # ---------- People (picked at start: 1 = Kuzey, 2 = Ozgur) ----------
-# Ozgur: fill in your Name / Email / Key and push.
+# Ozgur: fill in your Name / Email, then run encrypt-key.ps1 (Kuzey has it) to add your encrypted key.
 $CxPeople = @{
-    "1" = @{ Name = "Kuzey G$([char]0xF6)kg$([char]0xF6)z"; Email = "kuzey.gokgoz@outlook.com"; Key = "df99e03d-45ee-4b3f-a094-6840b7f2ea66" }
-    "2" = @{ Name = "$([char]0xD6)zg$([char]0xFC)r"; Email = ""; Key = "" }
+    "1" = @{ Name = "Kuzey G$([char]0xF6)kg$([char]0xF6)z"; Email = "kuzey.gokgoz@outlook.com"; Enc = "eqsq84q+z5L1+6/507N6igqNaBWwj9SoJwZFgAZ6kMs4EO9j2nyyT3rLb9w1+Idrs3SHi83hVCFt+HJoQg29LTTTUUxS9Y37XVY3vWkBsqA=" }
+    "2" = @{ Name = "$([char]0xD6)zg$([char]0xFC)r"; Email = ""; Enc = "" }
+}
+
+# ---------- Encrypted Hackatime keys ----------
+# Enc = Base64( salt[16] + iv[16] + AES-256-CBC ciphertext ), key = PBKDF2-SHA256(password, salt, 200000)
+# Without the password the blob is useless to bots scraping public repos.
+function Read-SecretText([string]$Prompt) {
+    $sec = Read-Host $Prompt -AsSecureString
+    $ptr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec)
+    try { return [Runtime.InteropServices.Marshal]::PtrToStringBSTR($ptr) }
+    finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ptr) }
+}
+
+function Unprotect-CxKey([string]$Blob, [string]$Password) {
+    try {
+        $raw = [Convert]::FromBase64String($Blob)
+        $salt = $raw[0..15]; $iv = $raw[16..31]; $data = $raw[32..($raw.Length - 1)]
+        $kdf = New-Object Security.Cryptography.Rfc2898DeriveBytes($Password, [byte[]]$salt, 200000, [Security.Cryptography.HashAlgorithmName]::SHA256)
+        $aes = [Security.Cryptography.Aes]::Create()
+        $aes.Key = $kdf.GetBytes(32); $aes.IV = [byte[]]$iv
+        $plain = $aes.CreateDecryptor().TransformFinalBlock([byte[]]$data, 0, $data.Length)
+        $text = [Text.Encoding]::UTF8.GetString($plain)
+        if ($text -match '^[0-9a-fA-F-]{36}$') { return $text }
+    } catch { }
+    return $null
 }
 
 function Install-CrossroadsExpress {
@@ -96,7 +120,15 @@ function Install-CrossroadsExpress {
 
     # ---------- 4. Hackatime config (always rewritten for whoever is running) ----------
     $cfg = Join-Path $HOME ".wakatime.cfg"
-    $key = if ($env:HACKATIME_KEY) { $env:HACKATIME_KEY } else { $Me.Key }
+    $key = $env:HACKATIME_KEY
+    if (-not $key -and $Me.Enc) {
+        for ($try = 1; $try -le 3 -and -not $key; $try++) {
+            $pass = Read-SecretText "[4/5] Hackatime password (Enter to skip)"
+            if (-not $pass) { break }
+            $key = Unprotect-CxKey $Me.Enc $pass
+            if (-not $key) { Write-Host "Wrong password." -ForegroundColor Red }
+        }
+    }
     if (-not $key) {
         Write-Host "[4/5] Get your API key from https://hackatime.hackclub.com/my/wakatime_setup" -ForegroundColor Cyan
         $key = Read-Host "Paste your Hackatime API key (Enter to skip)"
